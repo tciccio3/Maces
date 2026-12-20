@@ -1,0 +1,13 @@
+name: MythicMaces
+version: '${project.version}'
+main: com.example.mythicmaces.MythicMaces
+api-version: '1.21.11'
+description: 24 limited-edition mythic maces with fully configurable abilities.
+commands:
+  mace:
+    description: Mythic mace commands
+    usage: /mace <list|info|status|recipe|controls|trust|untrust|settings|give|unlock|lock|resetcount|set|reload>
+permissions:
+  mythicmaces.admin:
+    description: Give maces, unlock recipes, reset craft counts
+    default: op

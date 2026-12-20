@@ -1,0 +1,771 @@
+# =====================================================================
+#  MythicMaces configuration
+#  Edit this file, then run /mace reload  (or change values in-game with
+#  /mace set <mace> <setting> <value> and view them with /mace settings <mace>).
+#
+#  Per mace:
+#    enabled          false = no recipe, ability does nothing
+#    craft-limit      how many can ever be crafted on the server
+#    item             material (default MACE), glint, unbreakable, extra-lore (& colour codes)
+#    recipe           3x3 shape + ingredients (one letter -> one item name). Every mace needs a
+#                     UNIQUE recipe or the server can't tell them apart.
+#    cooldown-seconds / damage / settings   ability numbers (radius, duration, levels...)
+#                     Settings ending in -seconds are seconds, -level is 1 = level I.
+# =====================================================================
+
+settings:
+  default-control: RIGHT_CLICK     # RIGHT_CLICK, SNEAK_RIGHT_CLICK or SWAP_HAND (players can change theirs)
+  cooldown-multiplier: 1.0         # 0.5 = half all cooldowns, 2.0 = double
+  damage-multiplier: 1.0           # scales all ability damage
+  affect-players: true             # abilities can hit players (trusted players are always skipped)
+  affect-mobs: true                # abilities can hit mobs
+  particles: true                  # set false to hide ability particles (less lag)
+  sounds: true
+  disabled-worlds: []              # e.g. [spawn, lobby]  - abilities do nothing there
+  broadcast-craft: true            # announce when a mace is forged
+  block-shift-click-craft: true    # shift-click crafting is blocked so limits can't be skipped
+  drop-protection: true            # dropped maces can't burn, drown or despawn
+  keep-on-death: false             # true = maces stay with their owner when they die
+
+# Messages support & colour codes. Placeholders in {braces}.
+messages:
+  cooldown: "&c{ability} on cooldown: {seconds}s"
+  craft-broadcast: "&6{player} forged the {mace} mace!"
+  world-disabled: "&cMace abilities are disabled in this world."
+  not-craftable: "&cThat mace cannot be crafted right now."
+
+maces:
+  eminence:
+    enabled: true
+    display-name: Eminence
+    tagline: Power is not earned. It is acknowledged.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: GOLD_BLOCK
+        M: MACE
+    abilities:
+      primary:
+        name: King's Command
+        description: Slam the mace into the ground. For 8 seconds, nearby enemies cannot sprint and knockback against you is reduced by 75%.
+        cooldown-seconds: 45
+        damage: 0.0
+        settings:
+          radius: 8
+          duration-seconds: 8
+          knockback-reduction: 0.75
+  imperium:
+    enabled: true
+    display-name: Imperium
+    tagline: Empires are built one conquest at a time.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: REDSTONE_BLOCK
+        M: MACE
+    abilities:
+      primary:
+        name: Imperial Collapse
+        description: Leap high into the air. On landing, expanding rings damage, slow, and pull enemies toward the center.
+        cooldown-seconds: 50
+        damage: 4.0
+        settings:
+          leap-height: 1.5
+          ring-count: 4
+          ring-spacing: 2
+          pull-strength: 0.7
+          slow-seconds: 2
+  sovereignty:
+    enabled: true
+    display-name: Sovereignty
+    tagline: There can only be one ruler.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: AMETHYST_BLOCK
+        M: MACE
+    abilities:
+      primary:
+        name: Crownfall
+        description: For 10 seconds, nearby enemies lose Speed and Jump Boost and cannot gain absorption. You gain every buff removed this way.
+        cooldown-seconds: 60
+        damage: 0.0
+        settings:
+          radius: 10
+          duration-seconds: 10
+  oblivion:
+    enabled: true
+    display-name: Oblivion
+    tagline: Existence itself forgets your name.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: CRYING_OBSIDIAN
+        M: MACE
+    abilities:
+      primary:
+        name: Void Collapse
+        description: Create a void sphere. Marked players are pulled inward and have their projectile speed reduced, then launched away in a final explosion.
+        cooldown-seconds: 55
+        damage: 3.0
+        settings:
+          range: 15
+          radius: 7
+          duration-seconds: 6
+          pull-strength: 0.25
+          projectile-slow: 0.55
+          launch-strength: 2.0
+  extinction:
+    enabled: true
+    display-name: Extinction
+    tagline: No survivors.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: EMERALD_BLOCK
+        M: MACE
+    abilities:
+      primary:
+        name: Last Species
+        description: Mark a nearby enemy. For 8 seconds you deal increased damage only to them. Killing them refreshes half this cooldown - but if they survive, you suffer Weakness I.
+        cooldown-seconds: 75
+        damage: 0.0
+        settings:
+          range: 15
+          duration-seconds: 8
+          damage-multiplier: 1.5
+          weakness-seconds: 10
+          cooldown-refund: 0.5
+  annihilation:
+    enabled: true
+    display-name: Annihilation
+    tagline: Nothing remains after the impact.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: TNT
+        M: MACE
+    abilities:
+      primary:
+        name: Zero Hour
+        description: Consume all stored charges. Each charge fuels a larger, harder-hitting explosion - at max charge, a second delayed explosion follows.
+        cooldown-seconds: 40
+        damage: 3.0
+        settings:
+          max-charges: 5
+          charges-per-hit: 1
+          base-radius: 3
+          radius-per-charge: 0.8
+          damage-per-charge: 0.6
+          second-explosion-delay-seconds: 1
+          second-explosion-radius: 8
+          second-explosion-damage-multiplier: 5
+  zenith:
+    enabled: true
+    display-name: Zenith
+    tagline: At the highest point, there are no equals.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: DIAMOND_BLOCK
+        M: MACE
+    abilities:
+      primary:
+        name: Apex Dive
+        description: Teleport 20 blocks up. After a 2 second delay, dive down - the impact launches nearby enemies and grants you Slow Falling.
+        cooldown-seconds: 45
+        damage: 5.0
+        settings:
+          height: 20
+          delay-seconds: 2
+          radius: 6
+          launch-strength: 1.1
+          slow-falling-seconds: 5
+  eternity:
+    enabled: true
+    display-name: Eternity
+    tagline: Time belongs only to the immortal.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: LAPIS_BLOCK
+        M: MACE
+    abilities:
+      primary:
+        name: Time Lock
+        description: Create a time field. Enemies inside have slowed cooldown recovery, slowed movement, and nearly frozen arrows. You move normally.
+        cooldown-seconds: 60
+        damage: 0.0
+        settings:
+          radius: 8
+          duration-seconds: 8
+          slowness-level: 3
+          projectile-slow: 0.15
+          cooldown-extension-ms: 250
+  genesis:
+    enabled: true
+    display-name: Genesis
+    tagline: Creation begins with destruction.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: SLIME_BLOCK
+        M: MACE
+    abilities:
+      primary:
+        name: World Seed
+        description: Plant a glowing crystal. After 5 seconds it bursts, healing allies and damaging enemies while knocking everyone outward.
+        cooldown-seconds: 70
+        damage: 4.0
+        settings:
+          range: 20
+          radius: 8
+          fuse-seconds: 5
+          heal: 8
+          knockback: 1.3
+  judgment:
+    enabled: true
+    display-name: Judgment
+    tagline: Every battle ends with a verdict.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: IRON_BLOCK
+        M: MACE
+    abilities:
+      primary:
+        name: Final Sentence
+        description: Teleport above a condemned enemy and perform an execution slam. A kill halves this cooldown and grants Strength II - a survivor is stunned and suffers Weakness II instead.
+        cooldown-seconds: 65
+        damage: 10.0
+        settings:
+          range: 25
+          height: 6
+          stun-seconds: 2
+          weakness-seconds: 10
+          strength-seconds: 10
+          strength-level: 2
+          cooldown-refund: 0.5
+  cataclysm:
+    enabled: true
+    display-name: Cataclysm
+    tagline: When the sky falls, kings kneel.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: MAGMA_BLOCK
+        M: MACE
+    abilities:
+      primary:
+        name: Meteor Rain
+        description: Call down a barrage of meteors on a target area for 5 seconds. Each impact damages and ignites enemies caught inside.
+        cooldown-seconds: 55
+        damage: 3.0
+        settings:
+          range: 30
+          radius: 6
+          duration-seconds: 5
+          impact-radius: 2.5
+          impact-interval-seconds: 0.2
+          fire-seconds: 3
+  tempest:
+    enabled: true
+    display-name: Tempest
+    tagline: Every storm begins with a single strike.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: LIGHTNING_ROD
+        M: MACE
+    abilities:
+      primary:
+        name: Thunder Crown
+        description: For 8 seconds, lightning repeatedly strikes enemies within 12 blocks, damaging and briefly stunning them.
+        cooldown-seconds: 60
+        damage: 3.0
+        settings:
+          radius: 12
+          duration-seconds: 8
+          pulse-interval-seconds: 1.2
+          strikes-per-pulse: 2
+          stun-seconds: 1
+  requiem:
+    enabled: true
+    display-name: Requiem
+    tagline: A song for everything that dies.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: SCULK
+        M: MACE
+    abilities:
+      primary:
+        name: Soul Harvest
+        description: For 6 seconds, drain the life of nearby enemies every second, healing yourself for each enemy drained.
+        cooldown-seconds: 55
+        damage: 2.0
+        settings:
+          radius: 8
+          duration-seconds: 6
+          heal-per-enemy: 1
+          max-heal: 3
+  dominion:
+    enabled: true
+    display-name: Dominion
+    tagline: Obedience is the only freedom.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: NETHERITE_BLOCK
+        M: MACE
+    abilities:
+      primary:
+        name: Chains of Command
+        description: Yank every enemy within 12 blocks toward you, then root them in place for 2 seconds.
+        cooldown-seconds: 50
+        damage: 2.0
+        settings:
+          radius: 12
+          pull-strength: 0.18
+          root-seconds: 2
+  absolution:
+    enabled: true
+    display-name: Absolution
+    tagline: Mercy is a weapon too.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: GLOWSTONE
+        M: MACE
+    abilities:
+      primary:
+        name: Sanctuary
+        description: Create a holy zone for 8 seconds. Allies inside are cleansed of negative effects and gain Regeneration and Resistance. Enemies are pushed out.
+        cooldown-seconds: 65
+        damage: 0.0
+        settings:
+          radius: 6
+          duration-seconds: 8
+          regen-level: 2
+          resistance-level: 1
+  tectonic:
+    enabled: true
+    display-name: Tectonic
+    tagline: The ground remembers every step.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: COPPER_BLOCK
+        M: MACE
+    abilities:
+      primary:
+        name: Fault Line
+        description: Split the earth in a line ahead of you. Enemies along the fault take damage, are launched upward and slowed.
+        cooldown-seconds: 40
+        damage: 5.0
+        settings:
+          length: 23
+          width: 2.2
+          launch-strength: 0.9
+          slow-seconds: 2
+  pestilence:
+    enabled: true
+    display-name: Pestilence
+    tagline: Rot spreads quietly.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: MOSS_BLOCK
+        M: MACE
+    abilities:
+      primary:
+        name: Plague Cloud
+        description: Release a toxic cloud on a target area for 6 seconds. Enemies inside are poisoned and withered.
+        cooldown-seconds: 50
+        damage: 0.0
+        settings:
+          range: 20
+          radius: 5
+          duration-seconds: 6
+          poison-level: 2
+          wither-level: 1
+  maelstrom:
+    enabled: true
+    display-name: Maelstrom
+    tagline: The sea does not forgive.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: PRISMARINE
+        M: MACE
+    abilities:
+      primary:
+        name: Whirlpool
+        description: Summon a violent whirlpool for 5 seconds that spins enemies in circles and damages them.
+        cooldown-seconds: 55
+        damage: 1.5
+        settings:
+          range: 20
+          radius: 7
+          duration-seconds: 5
+          spin-strength: 0.7
+  glacier:
+    enabled: true
+    display-name: Glacier
+    tagline: Stillness is the end of all things.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: BLUE_ICE
+        M: MACE
+    abilities:
+      primary:
+        name: Absolute Zero
+        description: Flash-freeze nearby enemies, slowing them to a crawl and dealing damage.
+        cooldown-seconds: 60
+        damage: 3.0
+        settings:
+          radius: 8
+          freeze-seconds: 3
+          slowness-level: 5
+  phantom:
+    enabled: true
+    display-name: Phantom
+    tagline: You never saw it coming.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: PHANTOM_MEMBRANE
+        M: MACE
+    abilities:
+      primary:
+        name: Spectral Step
+        description: Turn invisible for 6 seconds and gain Speed and Strength.
+        cooldown-seconds: 45
+        damage: 0.0
+        settings:
+          duration-seconds: 6
+          speed-level: 3
+          strength-level: 2
+  retribution:
+    enabled: true
+    display-name: Retribution
+    tagline: Every wound is a debt.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: OBSIDIAN
+        M: MACE
+    abilities:
+      primary:
+        name: Reckoning
+        description: For 8 seconds take reduced damage while storing it. When time runs out, release the stored damage as a shockwave.
+        cooldown-seconds: 60
+        damage: 0.0
+        settings:
+          duration-seconds: 8
+          damage-reduction: 0.3
+          release-multiplier: 1.0
+          max-release-damage: 20
+          radius: 7
+  pandemonium:
+    enabled: true
+    display-name: Pandemonium
+    tagline: Order is a lie.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: PURPUR_BLOCK
+        M: MACE
+    abilities:
+      primary:
+        name: Chaos Theory
+        description: Nauseate and blind nearby enemies, then scramble their positions.
+        cooldown-seconds: 55
+        damage: 0.0
+        settings:
+          radius: 10
+          nausea-seconds: 4
+          blindness-seconds: 2
+          max-swaps: 6
+  valor:
+    enabled: true
+    display-name: Valor
+    tagline: Courage is contagious.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: QUARTZ_BLOCK
+        M: MACE
+    abilities:
+      primary:
+        name: Rally
+        description: Inspire yourself and trusted allies with Strength, Speed and Absorption.
+        cooldown-seconds: 60
+        damage: 0.0
+        settings:
+          radius: 12
+          duration-seconds: 10
+          strength-level: 1
+          speed-level: 1
+          absorption-level: 2
+  inferno:
+    enabled: true
+    display-name: Inferno
+    tagline: Let it all burn.
+    craft-limit: 1
+    item:
+      material: MACE
+      glint: true
+      unbreakable: true
+      extra-lore: []
+    recipe:
+      shape:
+      - SXS
+      - XMX
+      - SXS
+      ingredients:
+        S: NETHER_STAR
+        X: BLAZE_ROD
+        M: MACE
+    abilities:
+      primary:
+        name: Pyre
+        description: Ignite the ground around you for 6 seconds. Enemies inside burn and take damage while you gain Speed.
+        cooldown-seconds: 50
+        damage: 1.5
+        settings:
+          radius: 5
+          duration-seconds: 6
+          fire-seconds: 2
+          self-speed-level: 2
